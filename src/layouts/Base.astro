@@ -28,7 +28,7 @@ const links = [
   { href: url('arrive', lang), label: t.nav.arrive, key: 'arrive' },
   { href: url('faq', lang), label: t.nav.faq, key: 'faq' },
 ];
-// Il menu del telefono ha in più due sezioni della home, dopo Appartamenti
+// Nav e menu del telefono hanno in più due sezioni della home, dopo Appartamenti (il piè di pagina no)
 const menuLinks = [links[0], { href: `${url('home', lang)}#servizi`, label: t.nav.services }, { href: `${url('home', lang)}#ospiti`, label: t.nav.reviews }, ...links.slice(1)];
 const wa = `https://wa.me/${sito.whatsapp}`;
 const og = await getImage({ src: image ?? img('borgo/belvedere-nuvole'), width: 1200, format: 'jpg', quality: 80 });
@@ -76,7 +76,7 @@ const og = await getImage({ src: image ?? img('borgo/belvedere-nuvole'), width: 
       <div class="wrap">
         <a class="brand" href={url('home', lang)}>Leo Appartamenti</a>
         <nav class="nav" aria-label="Menu">
-          {links.map((l) => <a href={l.href} aria-current={l.key === page ? 'page' : undefined}>{l.label}</a>)}
+          {menuLinks.map((l) => <a href={l.href} aria-current={'key' in l && l.key === page ? 'page' : undefined}>{l.label}</a>)}
           <a href={url(page, other, id)} hreflang={other} lang={other}>{other.toUpperCase()}</a>
           <a class="btn" href={url('avail', lang)}>{t.nav.book}</a>
         </nav>
