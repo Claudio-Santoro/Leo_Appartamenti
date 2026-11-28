@@ -32,11 +32,10 @@
   "checkout": "08:00–11:00",
   "condizioni": {
     "cancellazione": { "it": "gratuita fino a 30 giorni prima dell’arrivo", "en": "free of charge up to 30 days before arrival" },
-    "soggiornoMinimo": { "it": "Una notte.", "en": "One night." },
+    "soggiornoMinimo": { "it": "Una notte; tre notti a luglio e una settimana ad agosto.", "en": "One night; three nights in July and one week in August." },
     "caparra": { "it": "30% con bonifico bancario", "en": "30% by bank transfer" },
-    "tassaSoggiorno": "[[€ X a persona a notte]]",
-    "animali": "[[€ XX a soggiorno]]",
-    "navetta": "[[€ XX a tratta]]",
+    "animali": { "it": "10 € a notte", "en": "€10 per night" },
+    "navetta": { "it": "prezzo su richiesta", "en": "price on request" },
     "scontoDiretto": "[[X%]]"
   }
 }
