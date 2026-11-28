@@ -727,15 +727,9 @@ html.time-reveal::view-transition-new(root) { animation: reveal .7s var(--ease) 
 /* la nebbia è più densa in basso: senza maschera il suo bordo inferiore taglia netto (di notte è grigia sul nero) */
 .fog-canvas, .fog-css { -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); }
 @media (min-width: 701px) {
-  .hero .fog-canvas, .hero .fog-css { -webkit-mask-image: linear-gradient(to bottom, var(--fade-end)); mask-image: linear-gradient(to bottom, var(--fade-end)); }
-  /* l'apertura finisce nel fondo della pagina (con la sua grana), non su un colore pieno: niente riga.
-     Di giorno la sfumatura parte sotto i pulsanti, perché il testo bianco sta in basso e vuole il fondo scuro */
-  /* L'apertura è più alta dello schermo: testo e pulsanti restano dov'erano, e la foto ha lo spazio per sciogliersi piano sotto di loro */
-  .hero { --tail: 20svh; --fade-end: #000 64%, rgba(0, 0, 0, .95) 69%, rgba(0, 0, 0, .8) 75%, rgba(0, 0, 0, .5) 83%, rgba(0, 0, 0, .2) 91%, rgba(0, 0, 0, .05) 96%, transparent 100%; min-height: calc(100svh + var(--tail)); background: none; }
-  .hero .wrap { padding-bottom: calc(clamp(56px, 9vh, 96px) + var(--tail)); }
-  .hero::after { background: linear-gradient(180deg, rgba(20,17,13,0) 35%, rgba(20,17,13,.72) 64%, rgba(20,17,13,.62) 70%, rgba(20,17,13,.36) 80%, rgba(20,17,13,.12) 90%, rgba(20,17,13,0) 100%); }
-  .hero .slides { -webkit-mask-image: linear-gradient(to bottom, var(--fade-end)); mask-image: linear-gradient(to bottom, var(--fade-end)); }
-  :root[data-time='night'] .hero::after { background: linear-gradient(180deg, rgba(18,22,20,0) 35%, rgba(18,22,20,.76) 68%, rgba(18,22,20,.5) 82%, rgba(18,22,20,.16) 92%, rgba(18,22,20,0) 100%); } /* finisce nel fondo della pagina */
+  /* Apertura e foto del tramonto si toccano con uno stacco netto: niente dissolvenza sul fondo chiaro fra le due */
+  .hero { --tail: 0px; }
+  #vista .media { -webkit-mask-image: linear-gradient(to bottom, #000 92%, transparent 100%); mask-image: linear-gradient(to bottom, #000 92%, transparent 100%); }
 }
 @media (max-width: 700px) {
   :root[data-time='night'] .hero .slides { -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%); mask-image: linear-gradient(to bottom, #000 45%, transparent 100%); }
