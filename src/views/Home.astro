@@ -113,7 +113,7 @@ const logo = await getImage({ src: img('borgo/belvedere-nuvole'), width: 1200, f
 const ld = {
   '@context': 'https://schema.org', '@type': 'LodgingBusiness', '@id': `${abs('/')}#struttura`, name: sito.nome, url: abs(url('home', lang)),
   description: T.desc, image: abs(logo.src), telephone: sito.telefono.replace(/\s/g, ''), email: sito.email,
-  sameAs: [sito.booking.url], hasMap: `https://www.google.com/maps/search/?api=1&query=${sito.lat},${sito.lng}`,
+  sameAs: [sito.googleMaps, sito.booking.url], hasMap: sito.googleMaps,
   containsPlace: apts.map((a) => ({ '@type': 'Apartment', name: a.nome, url: abs(url('apts', lang, a.id)), floorSize: { '@type': 'QuantitativeValue', value: a.mq, unitCode: 'MTK' }, occupancy: { '@type': 'QuantitativeValue', maxValue: a.ospiti } })),
   address: { '@type': 'PostalAddress', streetAddress: 'Viale Conte Pepoli 17', postalCode: '91016', addressLocality: 'Erice', addressRegion: 'TP', addressCountry: 'IT' },
   geo: { '@type': 'GeoCoordinates', latitude: sito.lat, longitude: sito.lng },

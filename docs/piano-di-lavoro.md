@@ -133,4 +133,4 @@ Costo circa 10–15 € l'anno, collegato a Netlify (HTTPS automatico).
 - [ ] 3 calendari Google creati, link di export di Booking
 - [ ] Dominio registrato
 - [ ] Testi di privacy e condizioni approvati dal titolare
-- [ ] Profilo Google Business creato o rivendicato e collegato al sito
+- [x] Profilo Google Business rivendicato e collegato al sito (dati strutturati della home)
