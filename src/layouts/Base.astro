@@ -20,7 +20,6 @@ interface Props {
 }
 const { lang, page, id, title, description, noindex = false, over = false, bar = true, image } = Astro.props;
 const t = ui[lang];
-const other = lang === 'it' ? 'en' : 'it';
 const abs = (l: 'it' | 'en') => new URL(url(page, l, id), Astro.site).href;
 const links = [
   { href: url('apts', lang), label: t.nav.apts, key: 'apts' },
@@ -77,9 +76,14 @@ const og = await getImage({ src: image ?? img('borgo/belvedere-nuvole'), width: 
         <a class="brand" href={url('home', lang)}>Leo Appartamenti</a>
         <nav class="nav" aria-label="Menu">
           {menuLinks.map((l) => <a href={l.href} aria-current={'key' in l && l.key === page ? 'page' : undefined}>{l.label}</a>)}
-          <a href={url(page, other, id)} hreflang={other} lang={other}>{other.toUpperCase()}</a>
           <a class="btn" href={url('avail', lang)}>{t.nav.book}</a>
         </nav>
+        <details class="lang">
+          <summary aria-label={`${t.langLabel}: ${lang.toUpperCase()}`}>{lang.toUpperCase()}<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></summary>
+          <ul>
+            {(['it', 'en'] as const).map((l) => <li><a href={url(page, l, id)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a></li>)}
+          </ul>
+        </details>
         <button class="time-btn" type="button" aria-pressed="false" aria-label={t.lamps} title={t.lamps}>
           <svg viewBox="0 0 26 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M13 1v4M8 5h10l2 4H6z" /><path class="glass" d="M7 9h12l-1.5 13h-9z" /><path d="M8 22h10l-2 4h-6zM13 26v5" /></g><g class="ray" stroke="var(--lamp)" stroke-width="1.5" stroke-linecap="round"><path d="M3 15H0M26 15h-3M4 7 1.5 4.5M22 7l2.5-2.5" /></g></svg>
         </button>
@@ -94,10 +98,9 @@ const og = await getImage({ src: image ?? img('borgo/belvedere-nuvole'), width: 
       </div>
       <nav aria-label="Menu">
         {menuLinks.map((l) => <a href={l.href}>{'long' in l ? l.long : l.label}</a>)}
-        <a href={url(page, other, id)} hreflang={other} lang={other}>{t.langName}</a>
       </nav>
       <div class="btns">
-        <a class="btn" href={url('avail', lang)}>{t.checkAvail}</a>
+        <a class="btn" href={url('avail', lang)}>{t.nav.book}</a>
         <a class="btn wa" href={wa}>WhatsApp</a>
       </div>
     </div>
@@ -169,6 +172,11 @@ const og = await getImage({ src: image ?? img('borgo/belvedere-nuvole'), width: 
       panel.querySelector('.close')!.addEventListener('click', () => setMenu(false));
       panel.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
       addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('open')) setMenu(false); });
+
+      // Lingua: <details> nativo, si chiude toccando fuori o con Esc
+      const langMenu = document.querySelector<HTMLDetailsElement>('details.lang')!;
+      document.addEventListener('click', (e) => { if (langMenu.open && !langMenu.contains(e.target as Node)) langMenu.open = false; });
+      langMenu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { langMenu.open = false; langMenu.querySelector('summary')!.focus(); } });
 
       // Lanterna: accende e spegne i lampioni. Il nuovo colore si allarga a cerchio dalla lanterna premuta.
       const root = document.documentElement;

@@ -18,7 +18,7 @@ export const url = (page, lang, id) => routes[page][lang] + (id ? `${id}/` : '')
 export const ui = {
   it: {
     nav: { apts: 'Appartamenti', erice: 'Erice', ericeLong: 'Cosa vedere a Erice', services: 'Altri servizi', reviews: 'Recensioni', arrive: 'Come arrivare', faq: 'Domande', book: 'Disponibilità' },
-    langName: 'English',
+    langLabel: 'Lingua',
     tagline: 'Appartamenti con vista panoramica a Erice',
     guests: 'ospiti',
     beds: 'Letti',
@@ -32,7 +32,7 @@ export const ui = {
   },
   en: {
     nav: { apts: 'Apartments', erice: 'Erice', ericeLong: 'Things to do in Erice', services: 'More services', reviews: 'Reviews', arrive: 'Getting here', faq: 'FAQ', book: 'Availability' },
-    langName: 'Italiano',
+    langLabel: 'Language',
     tagline: 'Apartments with panoramic views in Erice',
     guests: 'guests',
     beds: 'Beds',
