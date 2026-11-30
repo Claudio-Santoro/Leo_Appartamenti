@@ -8,13 +8,13 @@
     "camino": true,
     "cin": null,
     "prezzi": { "bassa": null, "media": null, "alta": null, "picco": null },
-    "letti": { "it": "2 camere matrimoniali, stanza extra, divano letto", "en": "2 double bedrooms, extra room, sofa bed" },
+    "letti": { "it": "2 camere matrimoniali, divano letto e letto in soggiorno", "en": "2 double bedrooms, sofa bed and extra bed in the living room" },
     "piano": { "it": "Piano terra, ingresso indipendente", "en": "Ground floor, private entrance" },
     "nomeOrigine": { "it": "Come il Castello di Venere, a pochi minuti a piedi.", "en": "Named after the Castle of Venus, a few minutes' walk away." },
     "breve": { "it": "Il più grande: 90 mq, camino e cortile. Per famiglie e gruppi fino a 7 persone.", "en": "The largest: 90 m², fireplace and courtyard. For families and groups of up to 7." },
     "descrizione": {
-      "it": "Venere è al piano terra, con ingresso indipendente e un cortile in pietra dove pranzare all'aperto. Dentro trovi un ampio soggiorno con divano letto e tavolo da pranzo, il camino per le sere fresche di Erice, una cucina completa con forno, due camere matrimoniali e una stanza extra. Il bagno ha una doccia grande con parete in pietra.",
-      "en": "Venere is on the ground floor, with its own entrance and a stone courtyard for eating outdoors. Inside there's a large living room with sofa bed and dining table, a fireplace for Erice's cool evenings, a full kitchen with oven, two double bedrooms and an extra room. The bathroom has a large walk-in shower with a stone wall."
+      "it": "Venere è al piano terra, con ingresso indipendente e un cortile in pietra dove pranzare all'aperto. Dentro trovi un ampio soggiorno con divano letto, un letto in più e un tavolo da pranzo lungo e spazioso, il camino per le sere fresche di Erice, una cucina completa con forno e due camere matrimoniali. Il bagno ha una doccia grande con parete in pietra.",
+      "en": "Venere is on the ground floor, with its own entrance and a stone courtyard for eating outdoors. Inside there's a large living room with sofa bed, an extra bed and a long, spacious dining table, a fireplace for Erice's cool evenings, a full kitchen with oven and two double bedrooms. The bathroom has a large walk-in shower with a stone wall."
     }
   },
   {
